@@ -19,3 +19,34 @@ generator.spawnType = "lightstone"
 # 现在，通关你的游戏！
 generator.spawnDelay = 3
 ````
+Part3
+林地小屋
+
+```
+# 通过林地，务必留意危险！
+# 这些森林小屋中可能有食人魔！
+
+hero.moveXY(19, 33)
+enemy = hero.findNearestEnemy()
+# if语句会检查某变量是否有食人魔。
+if enemy:
+    hero.attack(enemy)
+    hero.attack(enemy)
+
+hero.moveXY(49, 51)
+enemy = hero.findNearestEnemy()
+if enemy:
+    # 攻击这里的敌人：
+    hero.attack(enemy)
+    
+    # pass不做任何事情，它只负责结束if语句
+    pass
+
+hero.moveXY(58, 14)
+enemy = hero.findNearestEnemy()
+# 使用if语句检查敌人是否存在：
+if enemy:
+    # 如果敌人存在，就攻击它：
+    hero.attack(enemy)
+```
+    
