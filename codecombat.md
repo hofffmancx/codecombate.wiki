@@ -85,3 +85,31 @@ while True:
     # 否则的话，呆在农民旁边！使用else
     else:
         hero.moveXY(40,37)
+
+森林：37.
+
+```
+# 摧毁雷区！
+# 用`say`说出雷区的范围。
+# 使用除法计算范围。
+
+enemy = hero.findNearestEnemy()
+distanceToEnemy = hero.distanceTo(enemy)
+# 说第一个范围：到敌人的距离除以3
+hero.say(distanceToEnemy/3)
+hero.say("开火！")
+# 说第二个范围：到敌人的距离除以1.5
+hero.say(distanceToEnemy/1.5)
+hero.say("开火！")
+
+# 说说这些事的诱因。真的？相信我们。
+hero.say("哇哦！")
+hero.say("我们现在出发！")
+hero.say("冲锋！！")
+
+# 现在，使用一个while循环来攻击敌人。
+while True:
+    hero.attack(enemy)
+    enemy2 = hero.findNearestEnemy()
+    hero.attack(enemy2)
+```       
