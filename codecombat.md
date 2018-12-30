@@ -112,4 +112,18 @@ while True:
     hero.attack(enemy)
     enemy2 = hero.findNearestEnemy()
     hero.attack(enemy2)
-```       
+```      
+## 森林38：矮人蜂拥而至：
+```
+while True:
+    # 检查与最近敌人的距离
+    nearestEnemy = hero.findNearestEnemy()
+    distance = hero.distanceTo(nearestEnemy)
+    # 如果它接近到10m以内，对它使用cleave！
+    if distance < 10:
+        hero.cleave(nearestEnemy)
+    # 否则，攻击某名字的宝箱（"Chest"）
+    else:
+        hero.attack("Chest")
+    pass
+```     
