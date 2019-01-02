@@ -127,3 +127,56 @@ while True:
         hero.attack("Chest")
     pass
 ```     
+## 森林39：发狂的矮人
+```
+while True:
+    enemy = hero.findNearestEnemy()
+    distance = hero.distanceTo(enemy)
+    if hero.isReady("cleave"):
+        # 如果劈斩就绪，优先使用劈斩：
+        hero.cleave(enemy)
+        pass
+    elif distance < 5:
+        # 攻击靠近并离你最近的食人魔矮人
+        hero.attack(enemy)
+        pass
+    else:
+        # 否则，尝试打开宝箱：
+        # 使用宝箱的名称进行攻击："Chest"。
+        hero.attack("Chest")
+        pass
+```    
+
+## 森林40：跃火林中
+```
+while True:
+    evilstone = hero.findNearestItem()
+    if evilstone:
+        pos = evilstone.pos
+        if pos.x == 34:     # == means "is equal to"
+            # 如果恶魔石在左边，走到右边。
+            hero.moveXY(46, 22)
+            pass
+        else:
+            # 如果恶魔石在右边，走到左边。
+            hero.moveXY(34, 23)
+            pass
+    else:
+        # 如果没有恶魔石，那就去到中间。
+        hero.moveXY(40, 22)
+        pass
+```
+
+## 森林41：乡村漫游者
+``
+def findAndAttackNearestEnemy():
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        hero.attack(enemy)
+        
+while True:
+    hero.moveXY(35, 34)
+    findAndAttackNearestEnemy()
+    hero.moveXY(60, 31)
+    findAndAttackNearestEnemy()
+```
