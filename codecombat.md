@@ -168,7 +168,7 @@ while True:
 ```
 
 ## 森林41：乡村漫游者
-``
+```
 def findAndAttackNearestEnemy():
     enemy = hero.findNearestEnemy()
     if enemy:
