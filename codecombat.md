@@ -180,3 +180,54 @@ while True:
     hero.moveXY(60, 31)
     findAndAttackNearestEnemy()
 ```
+
+## 森林42：以静制动
+```
+while True:
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        distance = hero.distanceTo(enemy)
+        if distance < 5:
+            hero.attack(enemy)
+        else:
+            hero.shield()
+        pass
+    else:
+        hero.moveXY(40,35)
+```
+## 森林43：agrippa保卫战
+```
+while True:
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        distance = hero.distanceTo(enemy)
+        if distance < 5:
+            if hero.isReady("cleave"):
+                hero.cleave(enemy)
+            else:
+                hero.attack(enemy)
+```
+
+## 森林4：村庄守卫
+```
+def findAndAttackEnemy():
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        hero.attack(enemy)
+        
+def findAndCleaveEnemy():
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        if hero.isReady("cleave"):
+            hero.cleave(enemy)
+    pass
+
+while True:
+    hero.moveXY(35,35)
+    findAndCleaveEnemy()
+    findAndAttackEnemy()
+    
+    hero.moveXY(60, 32)
+    findAndCleaveEnemy()
+    findAndAttackEnemy()
+```
