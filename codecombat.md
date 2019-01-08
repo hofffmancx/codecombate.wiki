@@ -208,7 +208,7 @@ while True:
                 hero.attack(enemy)
 ```
 
-## 森林4：村庄守卫
+## 森林44：村庄守卫
 ```
 def findAndAttackEnemy():
     enemy = hero.findNearestEnemy()
@@ -230,4 +230,18 @@ while True:
     hero.moveXY(60, 32)
     findAndCleaveEnemy()
     findAndAttackEnemy()
+```
+
+## 森林45：AGRIPPA守卫战 A
+
+```
+while True:
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        distance = hero.distanceTo(enemy)
+        if distance < 5:
+            if hero.isReady('cleave'):
+                hero.cleave(enemy)
+            else:
+                hero.attack(enemy)
 ```
