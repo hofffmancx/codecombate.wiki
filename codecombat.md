@@ -245,3 +245,33 @@ while True:
             else:
                 hero.attack(enemy)
 ```
+
+## 森林46： AGRIPPA守卫战 B
+```
+while True:
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        distance = hero.distanceTo(enemy)
+        if distance < 5:
+            if hero.isReady('cleave'):
+                hero.cleave(enemy)
+            else:
+                hero.attack(enemy)
+```
+
+## 森林47： 边地之叉
+```
+def checkAndAttack(target):
+    if target:
+        hero.attack(target)
+    hero.moveXY(43, 34)    
+
+while True:
+    hero.moveXY(59, 51)
+    topEnemy = hero.findNearestEnemy()
+    checkAndAttack(topEnemy)
+    
+    hero.moveXY(58, 16)
+    bottomEnemy = hero.findNearestEnemy()
+    checkAndAttack(bottomEnemy)
+```
