@@ -296,3 +296,19 @@ while True:
     hero.moveXY(60, 31)
     cleaveOrAttack()
 ```
+## 森林48： 造币厂
+```
+def pickUpCoin():
+    coin = hero.findNearestItem()
+    if coin:
+        hero.moveXY(coin.pos.x, coin.pos.y)
+        
+def attackEnemy():
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        hero.attack(enemy)
+
+while True:
+    pickUpCoin()
+    attackEnemy()
+```    
