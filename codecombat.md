@@ -275,3 +275,24 @@ while True:
     bottomEnemy = hero.findNearestEnemy()
     checkAndAttack(bottomEnemy)
 ```
+
+## 森林48： 村庄守护神
+```
+def cleaveOrAttack():
+    ogre = hero.findNearestEnemy()
+    if ogre:
+        if hero.isReady('cleave'):
+            hero.cleave(ogre)
+        else:
+            hero.attack(ogre)
+
+while True:
+    hero.moveXY(35, 34)
+    cleaveOrAttack()
+    
+    hero.moveXY(47, 27)
+    cleaveOrAttack()
+    
+    hero.moveXY(60, 31)
+    cleaveOrAttack()
+```
