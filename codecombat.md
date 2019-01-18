@@ -337,7 +337,7 @@ while True:
 ```
 ## 51 交给屠夫
 
-
+```
 # 这里展示了如何定义一个叫作cleaveWhenClose的函数
 # 函数定义了一个参数，名为target
 def cleaveWhenClose(target):
@@ -357,3 +357,98 @@ while True:
     if enemy:
         # 注意在cleaveWhenClose内部，我们用target指向敌人。
         cleaveWhenClose(enemy)
+```
+
+## 52 基地阴魂
+```
+# 唯一的出口被食人魔堵住了。
+# 躲着骷髅怪，并一个个击败食人魔
+
+# 这个函数需要攻击敌人并隐藏。
+def hitOrHide(target):
+    # 如果'target'存在：
+    if target:
+        # 攻击'target'
+        hero.attack(target)
+        # 然后移动到红色标记。
+        hero.moveXY(32,17)
+    pass
+
+while True:
+    enemy = hero.findNearestEnemy()
+    hitOrHide(enemy)
+```
+## 53 邮件截停
+
+```
+# 拦截埋伏所有食人魔信使。
+
+def ambushAttack(target):
+    #  如果目标存在，则攻击目标并返回标记。
+    # 编写函数：
+    if target:
+        hero.attack(target)
+        hero.moveXY(52,35)
+    pass
+
+while True:
+    ogre = hero.findNearestEnemy()
+    ambushAttack(ogre)
+```
+
+## 54 捉迷藏
+```
+def checkTakeHide(item):
+    if item:
+        # 物品在此，拿着它。
+        hero.moveXY(item.pos.x, item.pos.y)
+        # 然后移动到营地中央(40, 34)
+        hero.moveXY(40, 34)
+
+while True:
+    # 移动到右上的X标记。
+    hero.moveXY(68, 56)
+    # 在那里搜索一块发光石。
+    lightstone = hero.findNearestItem()
+    # 调用checkTakeHide，并使用参数：lightstone
+    checkTakeHide(lightstone)
+    
+    # 移动到左上角的标记。
+    hero.moveXY(12, 56)
+    # 搜索发光石。
+    lightstone2 = hero.findNearestItem()
+    # 调用checkTakeHide函数。
+    # 将搜索的结果作为参数传入。
+    checkTakeHide(lightstone2)
+```
+## 55 forest miner
+
+```
+# 检查工人们是否能安全通过雷区。
+
+def checkEnemyOrSafe(target):
+    # 如果`target`（参数）存在：
+    if target:
+        # 然后攻击目标
+        hero.attack(target)
+        hero.attack(target)
+    # 否则：
+    else:
+        # 使用say()来叫农民。
+        hero.say("farmer")
+    pass
+
+while True:
+    # 移动到并检查右上的X标记。
+    hero.moveXY(64, 54)
+    enemy1 = hero.findNearestEnemy()
+    checkEnemyOrSafe(enemy1)
+    
+    # 移动到左下的X标记处。
+    hero.moveXY(16, 14)
+    # 将findNearestEnemy()的结果存到一个变量中。
+    enemy2 = hero.findNearestEnemy();
+    # 调用checkEnemyOrSafe，并传递
+    # findNearestEnemy的结果作为参数
+    checkEnemyOrSafe(enemy2)
+```
