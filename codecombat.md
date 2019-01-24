@@ -452,3 +452,29 @@ while True:
     # findNearestEnemy的结果作为参数
     checkEnemyOrSafe(enemy2)
 ```
+## 56.short-sighted burl 
+```
+# The function allows your hero take an item.
+def takeItem(item):
+    hero.moveXY(item.pos.x, item.pos.y)
+
+# Write the function "checkTakeRun" with one parameter.
+# If the item exists, use "takeItem" function to take it.
+# Move to the start point (the green mark) whether the item or no.
+def checkTakeRun(item):
+    if item:
+        takeItem(item)
+        hero.moveXY(39, 12)
+    else:
+        hero.moveXY(39, 12)
+
+# Don't change this code.
+while True:
+    hero.moveXY(16, 56)
+    coin = hero.findNearestItem()
+    checkTakeRun(coin)
+    
+    hero.moveXY(64, 56)
+    coin = hero.findNearestItem()
+    checkTakeRun(coin)
+```
