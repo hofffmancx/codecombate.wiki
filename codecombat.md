@@ -478,3 +478,22 @@ while True:
     coin = hero.findNearestItem()
     checkTakeRun(coin)
 ```
+## 57.Agrippa refacted
+这一关要注意，选择装备的时候，要选择isRead('cleave')工具，否则，会报错。 
+```
+def cleaveOrAttack(enemy):
+    # If "cleave" is ready, cleave; otherwise, attack.
+    if hero.isReady("cleave"):
+        hero.cleave(enemy)
+    else:
+        hero.attack(enemy)
+    pass
+
+while True:
+    enemy = hero.findNearestEnemy()
+    if enemy:
+        distance = hero.distanceTo(enemy)
+        if distance < 5:
+            # Call the "cleaveOrAttack" function, defined above.
+            cleaveOrAttack(enemy)
+```
