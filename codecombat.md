@@ -546,3 +546,13 @@ while True:
         if enemyInRange(enemy):
             cleaveOrAttack(enemy)
 ```
+## 62. Go fetch
+```
+def goFetch():
+    while True:
+        potion = hero.findNearestItem()
+        if potion:
+            pet.fetch(potion)
+            
+pet.on('spawn',goFetch)  
+```
